@@ -86,4 +86,4 @@ pip install numpy pandas matplotlib scikit-learn
 
 **Course:** AI312 – Computational Intelligence  
 **Institution:** Innovation University, Faculty of Computers and Information Technology  
-**Academic Year:** 2026–2027#
+**Academic Year:** 2026–2027##
