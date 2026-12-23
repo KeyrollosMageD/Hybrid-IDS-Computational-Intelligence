@@ -1,4 +1,4 @@
-# Intelligent Network Intrusion Detection System (IDS)
+# Hybrid-IDS-Computational-Intelligence
 
 An end-to-end **Computational Intelligence** project for Cybersecurity and Network Intrusion Detection, developed for **AI312 – Computational Intelligence** at the Faculty of Computers and Information Technology, Innovation University.
 
@@ -14,10 +14,10 @@ This repository demonstrates the evolution of an Intrusion Detection System acro
 Network security systems must accurately distinguish between normal traffic and malicious intrusions while minimizing false alarms. This project explores and compares three core paradigms of Computational Intelligence:
 
 ### Task 1: Mamdani Fuzzy Intrusion Detection System (Fuzzy IDS)
-A knowledge-based Mamdani Fuzzy Logic Controller (FLC) that estimates a crisp **Threat Level** score ($0\text{–}100$) from two handcrafted network-activity metrics:
-* **Input 1:** Failed Login Attempts per minute ($0\text{–}20$) — *Few, Moderate, Many*
-* **Input 2:** Distinct Destination Ports contacted in 10 seconds ($0\text{–}100$) — *Low, Medium, High*
-* **Output:** Threat Level ($0\text{–}100$) — *Normal, Low, Medium, High, Critical*
+A knowledge-based Mamdani Fuzzy Logic Controller (FLC) that estimates a crisp **Threat Level** score (`0–100`) from two handcrafted network-activity metrics:
+* **Input 1:** Failed Login Attempts per minute (`0–20`) — *Few, Moderate, Many*
+* **Input 2:** Distinct Destination Ports contacted in 10 seconds (`0–100`) — *Low, Medium, High*
+* **Output:** Threat Level (`0–100`) — *Normal, Low, Medium, High, Critical*
 * **Inference & Defuzzification:** 10 IF–THEN rules (9 `AND` rules + 1 `OR` rule), Mamdani min/max inference, max aggregation, and comparative defuzzification (**COG/COA, COS, FOM, LOM, MOM**).
 
 ### Task 2: Metaheuristic Optimization of the Detection Threshold (GA, PSO, ACO)
@@ -25,14 +25,14 @@ Extends the Task 1 Fuzzy IDS without altering its membership functions or rule b
 * **Algorithms Implemented:**
   * **Genetic Algorithm (GA):** Tournament selection, blend crossover, Gaussian mutation, and elitism.
   * **Particle Swarm Optimization (PSO):** Inertia weight ($w = 0.72$), cognitive/social coefficients ($c_1 = c_2 = 1.49$).
-  * **Ant Colony Optimization (ACO):** Discrete threshold grid ($0.0\text{–}100.0$, step $0.1$), pheromone evaporation ($\rho = 0.20$), and $5\%$ uniform exploration.
-* **Dataset:** Reproducible 8,000-record synthetic dataset with overlapping normal/attack distributions ($70\%$ optimization split / $30\%$ held-out test split, `seed = 42`).
+  * **Ant Colony Optimization (ACO):** Discrete threshold grid (`0.0–100.0`, step `0.1`), pheromone evaporation ($\rho = 0.20$), and `5%` uniform exploration.
+* **Dataset:** Reproducible 8,000-record synthetic dataset with overlapping normal/attack distributions (`70%` optimization split / `30%` held-out test split, `seed = 42`).
 
 ### Task 3: Artificial Neural Network (ANN) Intrusion Detection (NSL-KDD)
 Transitions from a 2-input fuzzy controller to a data-driven **Multilayer Perceptron (`MLPClassifier`)** operating on **41 connection-level network features**:
 * **Dataset:** Official **NSL-KDD** benchmark (`KDDTrain+.txt`: 125,973 records; `KDDTest+.txt`: 22,544 records) mapped to binary classification (`Normal = 0`, `Attack = 1`).
 * **Leak-Free Preprocessing:** Scikit-learn `ColumnTransformer` applying `OneHotEncoder(handle_unknown="ignore")` to 3 categorical features (`protocol_type`, `service`, `flag`) and `StandardScaler()` to 38 numerical features, fitted strictly on `KDDTrain+`.
-* **Architecture:** Two hidden layers `(64, 32)` with **ReLU** activations, **Adam** optimizer ($\text{lr} = 0.001$), L2 regularization ($\alpha = 0.0001$), mini-batch size `256`, and **early stopping** (`validation_fraction = 0.10`).
+* **Architecture:** Two hidden layers `(64, 32)` with **ReLU** activations, **Adam** optimizer (`lr = 0.001`), L2 regularization (`alpha = 0.0001`), mini-batch size `256`, and **early stopping** (`validation_fraction = 0.10`).
 
 ---
 
@@ -86,4 +86,4 @@ pip install numpy pandas matplotlib scikit-learn
 
 **Course:** AI312 – Computational Intelligence  
 **Institution:** Innovation University, Faculty of Computers and Information Technology  
-**Academic Year:** 2026–2027##
+**Academic Year:** 2026–2027
